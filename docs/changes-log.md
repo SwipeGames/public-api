@@ -6,6 +6,10 @@ slug: /changes-log
 
 # Changes Log
 
+## 1.12.1
+
+- Integration: the [Win](/swipegames-integration/win) field `bonusID` now names only a promo item, sent as a separate `regular` win with the amount `"0"`. The collected bonus money is paid at each configured bonus step as a separate `regular` win with neither `bonusID` nor `frID`. See [Free Rounds](/free-rounds#how-to-handle-free-rounds-on-integration). (ENG-3035)
+
 ## 1.12.0
 
 - Integration: added the optional field `bonusID` to the [Win](/swipegames-integration/win) request. It names the promo bonus (for example `chips_500`) that a separate `regular` win pays. It is never sent with `frID`. (ENG-2957)

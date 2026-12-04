@@ -6,7 +6,7 @@
 It is used to make reverse calls to integrations working through Public API.
 Please implement this API on your side to support Swipe Games Public API.
 
- * OpenAPI spec version: 1.12.0
+ * OpenAPI spec version: 1.12.1
  */
 /**
  * Error code. Could be handled by client accordingly (with localized message and related action).
@@ -197,10 +197,14 @@ This field is provided only for free rounds wins (where `type` is `free`),
 during bonus balance withdrawal process (type is `regular`).
  */
   frID?: string;
-  /** Bonus ID (external) of a promo bonus this win pays, for example `chips_500` or `cashback`.
-This field is provided only for a bonus payout, which is a separate `regular` win after the
-purchase round. It is never sent together with `frID`. A bonus without money (an item) is sent
-with the amount `"0"`.
+  /** Bonus ID (external) of a promo item this win gives, for example `chips_500`.
+This field is provided only for an item win: a separate `regular` win with the amount `"0"`, sent
+during the purchase round at a configured bonus step. Credit the item to the player by this ID.
+It is never sent together with `frID`.
+
+Bonus money collected by the player is not sent with `bonusID`. At each configured bonus step
+it is paid as a separate `regular` win with neither `bonusID` nor `frID`, about one second after
+the purchase; add its amount to the player's balance like any regular win.
  */
   bonusID?: string;
 }
