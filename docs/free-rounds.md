@@ -37,4 +37,6 @@ During Free Rounds, we send `bet` and `win` requests to the integration with typ
 
 Once all Free Rounds are completed, we issue a `bonus withdrawal` request. It is sent as a `win` request with type=`regular` and the associated `frID`. This is the only request that should be added to the player's balance — it represents the total Free Rounds bonus.
 
+The `bonus balance` also holds the bonus money of promo bonuses. It is paid out at the configured bonus steps as a `win` request with type=`regular` and neither `frID` nor `bonusID`; add it to the player's balance like any regular win.
+
 Free Rounds registered on integration based on the _latest_ game session by this user. If user started playing free rounds over that 30 days ago we cannot finish such free rounds automatically, since we have 30 days limit.

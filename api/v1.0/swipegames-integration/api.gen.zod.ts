@@ -6,7 +6,7 @@
 It is used to make reverse calls to integrations working through Public API.
 Please implement this API on your side to support Swipe Games Public API.
 
- * OpenAPI spec version: 1.12.0
+ * OpenAPI spec version: 1.12.1
  */
 import * as zod from 'zod';
 
@@ -94,7 +94,7 @@ export const PostWinBody = zod.object({
   "txID": zod.string().uuid().describe('Globally unique identifier (UUID v4) for the win transaction on Swipe Games\' side.\nMust be used as an idempotency key on your side.\nUniqueness is guaranteed by Swipe Games for a rolling 3-month window.\nFor uniqueness guarantees beyond 3 months, use the composite key (`txID` + `roundID`).\n'),
   "roundID": zod.string().uuid().describe('Non unique ID for the round (internal) on Swipe Games\' side.\nCould be the same for different games.\n'),
   "frID": zod.string().optional().describe('Free Rounds ID (external).\nThis field is provided only for free rounds wins (where `type` is `free`),\nduring bonus balance withdrawal process (type is `regular`).\n'),
-  "bonusID": zod.string().optional().describe('Bonus ID (external) of a promo bonus this win pays, for example `chips_500` or `cashback`.\nThis field is provided only for a bonus payout, which is a separate `regular` win after the\npurchase round. It is never sent together with `frID`. A bonus without money (an item) is sent\nwith the amount `\"0\"`.\n')
+  "bonusID": zod.string().optional().describe('Bonus ID (external) of a promo item this win gives, for example `chips_500`.\nThis field is provided only for an item win: a separate `regular` win with the amount `\"0\"`, sent\nduring the purchase round at a configured bonus step. Credit the item to the player by this ID.\nIt is never sent together with `frID`.\n\nBonus money collected by the player is not sent with `bonusID`. At each configured bonus step\nit is paid as a separate `regular` win with neither `bonusID` nor `frID`, about one second after\nthe purchase; add its amount to the player\'s balance like any regular win.\n')
 })
 
 export const postWinResponseBalanceRegExp = new RegExp('^(0|[1-9]\\d\*)(\\.\\d+)?$');
