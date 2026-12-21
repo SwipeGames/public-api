@@ -6,6 +6,13 @@ slug: /changes-log
 
 # Changes Log
 
+## 1.13.0
+
+- Core: the request bodies of [Create new game](/core/create-new-game), [Create new free rounds campaign](/core/create-new-free-rounds-campaign) and [Cancel/Delete free rounds campaign](/core/cancel-delete-free-rounds-campaign) allow no fields other than those in their schema (`additionalProperties: false`). The server checks these bodies against the schema before it checks the signature. See [Request body validation](/authn#request-body-validation). (ENG-3195)
+  - From this release: a top-level key that spells `cID` in another letter case (for example `CID` or `cid`) returns `400`.
+  - After a transition period (ENG-3211), these cases also return `400` with no `code`: an unknown top-level field; `null` in a field; a missing required field (for example `platform` or `demo`); a `platform` other than `desktop` / `mobile`; an `initDemoBalance` that does not match its pattern, also when `demo` is `false`; a `quantity` or `betLine` below `1`. Until then the server accepts such a body as before.
+  - [Cancel/Delete free rounds campaign](/core/cancel-delete-free-rounds-campaign) now documents its `400` response.
+
 ## 1.12.1
 
 - Integration: the [Win](/swipegames-integration/win) field `bonusID` now names only a promo item, sent as a separate `regular` win with the amount `"0"`. The collected bonus money is paid at each configured bonus step as a separate `regular` win with neither `bonusID` nor `frID`. See [Free Rounds](/free-rounds#how-to-handle-free-rounds-on-integration). (ENG-3035)

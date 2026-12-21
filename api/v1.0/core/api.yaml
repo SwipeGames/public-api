@@ -3,7 +3,7 @@ info:
   title: Swipe Games Core Public API
   description: |
     This is the Core API for Swipe Games Public API. It provides endpoints to create new games, manage free rounds campaigns, and more.
-  version: 1.12.1
+  version: 1.13.0
 
 servers:
   - url: https://staging.platform.0.swipegames.io/api/v1
@@ -55,7 +55,8 @@ paths:
             Bad request — a request field is invalid: the `currency` is not supported or not enabled for
             your client (`currency_not_supported`), the `locale` is not supported and `fallbackToDefaultLocale` was
             not set (`locale_not_supported`), or a field such as `initDemoBalance` / `returnURL` /
-            `depositURL` is invalid (no `code`).
+            `depositURL` is invalid (no `code`). A body that does not match the request schema also returns `400` with
+            no `code`: see [Request body validation](/authn#request-body-validation).
           content:
             application/json:
               schema:
@@ -170,7 +171,8 @@ paths:
             Invalid request. For example, the currency is not supported or not enabled for your client (code
             `currency_not_supported`), or no bet lines are configured for the game and currency, or `betLine` is
             higher than the number of configured bet lines. In the last case the message gives the number of
-            configured bet lines.
+            configured bet lines. A body that does not match the request schema also returns `400`: see
+            [Request body validation](/authn#request-body-validation).
           content:
             application/json:
               schema:
@@ -312,6 +314,15 @@ paths:
       responses:
         200:
           description: ok
+
+        400:
+          description: |
+            Invalid request: the body does not match the request schema. See
+            [Request body validation](/authn#request-body-validation).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
         401:
           description: Wrong signature or API key
@@ -488,6 +499,7 @@ components:
 
     CreateNewGameRequest:
       type: object
+      additionalProperties: false
       required:
         - cID
         - extCID
@@ -617,6 +629,7 @@ components:
             path: github.com/google/uuid
     CreateFreeRoundsRequest:
       type: object
+      additionalProperties: false
       required:
         - cID
         - extID
@@ -788,6 +801,7 @@ components:
 
     DeleteFreeRoundsRequest:
       type: object
+      additionalProperties: false
       required:
         - cID
         - extCID
