@@ -4,7 +4,7 @@
  * Swipe Games Core Public API
  * This is the Core API for Swipe Games Public API. It provides endpoints to create new games, manage free rounds campaigns, and more.
 
- * OpenAPI spec version: 1.12.1
+ * OpenAPI spec version: 1.13.0
  */
 /**
  * Currency filter for the games list
@@ -647,6 +647,11 @@ export type deleteFreeRoundsResponse200 = {
   status: 200
 }
 
+export type deleteFreeRoundsResponse400 = {
+  data: ErrorResponse
+  status: 400
+}
+
 export type deleteFreeRoundsResponse401 = {
   data: ErrorResponse
   status: 401
@@ -665,7 +670,7 @@ export type deleteFreeRoundsResponse500 = {
 export type deleteFreeRoundsResponseSuccess = (deleteFreeRoundsResponse200) & {
   headers: Headers;
 };
-export type deleteFreeRoundsResponseError = (deleteFreeRoundsResponse401 | deleteFreeRoundsResponse404 | deleteFreeRoundsResponse500) & {
+export type deleteFreeRoundsResponseError = (deleteFreeRoundsResponse400 | deleteFreeRoundsResponse401 | deleteFreeRoundsResponse404 | deleteFreeRoundsResponse500) & {
   headers: Headers;
 };
 

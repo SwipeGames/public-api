@@ -114,6 +114,23 @@ Notice:
    - Header: `X-REQUEST-SIGN` containing the signature
    - URL: Query parameters as usual (not JSON)
 
+### Request body validation
+
+The bodies of [Create new game](/core/create-new-game), [Create new free rounds campaign](/core/create-new-free-rounds-campaign)
+and [Cancel/Delete free rounds campaign](/core/cancel-delete-free-rounds-campaign) must match their request schema
+exactly. The server checks the body against the schema before it checks the signature.
+
+- Only the field `cID` names your client. A top-level key that spells `cID` in another letter case (for example
+  `CID` or `cid`) returns `400`.
+- After a transition period, these bodies also return `400` (no `code`):
+  - a top-level field that the schema does not list;
+  - `null` in a field (omit an optional field instead);
+  - a missing required field, for example `platform` or `demo`;
+  - a value outside the schema: `platform` other than `desktop` / `mobile`, an `initDemoBalance` that does not
+    match its pattern (also when `demo` is `false`), or a `quantity` / `betLine` below `1`.
+
+  Until then, the server accepts such a body as before.
+
 ## Code Examples
 
 ### JavaScript/Node.js
